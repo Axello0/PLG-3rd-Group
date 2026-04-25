@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>跑酷小矮人們</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="title">
+          <span class="name">跑酷小矮人們</span>
+          <span class="hint">雙人合作到終點</span>
+        </div>
+        <div class="hud" aria-live="polite">
+          <div class="hudItem"><span class="k">時間</span><span id="hudTime" class="v">02:00</span></div>
+          <div class="hudItem"><span class="k">P1分數</span><span id="hudP1" class="v">0</span></div>
+          <div class="hudItem"><span class="k">P2分數</span><span id="hudP2" class="v">0</span></div>
+          <div class="hudItem"><span class="k">難度</span><span id="hudDiff" class="v">1</span></div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas id="game" width="960" height="540" aria-label="跑酷小矮人們遊戲畫面"></canvas>
+
+        <div id="overlay" class="overlay" role="dialog" aria-modal="true">
+          <div class="card">
+            <h1 id="overlayTitle">跑酷小矮人們</h1>
+            <p id="overlayDesc" class="desc">
+              兩位玩家都到終點才算勝利。2 分鐘內完成，碰到怪物就 Game Over。寶箱隨機刷新，撿到 +1 分。
+            </p>
+            <div class="controls">
+              <div class="controlBlock">
+                <div class="label">P1 操作</div>
+                <div class="keys">A 左 / D 右 / W 跳</div>
+              </div>
+              <div class="controlBlock">
+                <div class="label">P2 操作</div>
+                <div class="keys">← 左 / → 右 / ↑ 跳</div>
+              </div>
+            </div>
+            <div class="buttons">
+              <button id="btnStart" class="primary" type="button">開始遊戲</button>
+              <button id="btnRestart" type="button" class="ghost" hidden>重新開始</button>
+            </div>
+            <div class="small">
+              小提示：難度會隨時間逐漸增加。你也可以在結束畫面按 <b>R</b> 重新開始。
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>失敗：2 分鐘倒數歸零 或 任一玩家碰到怪物</span>
+        <span class="sep">•</span>
+        <span>勝利：兩人都到終點</span>
+      </footer>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
